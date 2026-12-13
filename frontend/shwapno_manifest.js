@@ -741,5 +741,5 @@ window.shwapno_manifest = {
   ],
   "total_categories": 36,
   "total_products": 4112,
-  "captured_at": "2026-12-13T06:20:17.103596"
+  "captured_at": "2026-12-13T21:25:17.841907"
 };
