@@ -342,23 +342,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Electrical & Power Solutions",
-      "subCategories": [
-        {
-          "name": "Bulbs & Lighting",
-          "seName": "bulbs-&-lighting"
-        },
-        {
-          "name": "Multiplugs & Extension Cords",
-          "seName": "multiplugs-&-extension-cords"
-        },
-        {
-          "name": "Portable Power Stations",
-          "seName": "portable-power-stations"
-        }
-      ]
-    },
-    {
       "name": "Fashion & Lifestyle",
       "subCategories": [
         {
@@ -952,7 +935,7 @@ window.shwapno_manifest = {
       ]
     }
   ],
-  "total_categories": 54,
+  "total_categories": 53,
   "total_products": 5533,
-  "captured_at": "2026-12-25T23:06:52.998877"
+  "captured_at": "2026-12-25T19:55:17.193938"
 };
