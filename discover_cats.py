@@ -10,7 +10,7 @@ HEADERS = {
     "User-Agent": "shwapno.flutter.android",
     "Accept": "application/json",
     "client-type": "App",
-    "customer": "fbbbb451-a780-4101-88e0-aad799e60f83",
+    "customer": "00000000-0000-4000-8000-000000000000",
     "app-secret": "Ak2T/rk/AcGPU6V7yoYGB6YQDUSg2xrYO+3u7UMY2SI=",
     "accept-encoding": "gzip",
 }

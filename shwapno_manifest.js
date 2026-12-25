@@ -3,10 +3,9 @@ window.shwapno_manifest = {
   "app_id": "com.shwapno",
   "api_base": "https://store-api.shwapno.com/en/api",
   "headers": {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Edge/122.0.0.0 Safari/537.36",
+    "User-Agent": "shwapno.flutter.android",
     "Accept": "application/json",
     "client-type": "App",
-    "customer": "fbbbb451-a780-4101-88e0-aad799e60f83",
     "app-secret": "Ak2T/rk/AcGPU6V7yoYGB6YQDUSg2xrYO+3u7UMY2SI="
   },
   "pagination": {
@@ -15,29 +14,11 @@ window.shwapno_manifest = {
   },
   "category_tree": [
     {
-      "name": "Air Fresheners",
-      "subCategories": [
-        {
-          "name": "Air Fresheners",
-          "seName": "air-fresheners"
-        }
-      ]
-    },
-    {
       "name": "Baby Bath & Skincare",
       "subCategories": [
         {
           "name": "Baby Bath & Skincare",
           "seName": "baby-bath-&-skincare"
-        }
-      ]
-    },
-    {
-      "name": "Baby Food",
-      "subCategories": [
-        {
-          "name": "Baby Food",
-          "seName": "baby-food"
         }
       ]
     },
@@ -57,43 +38,12 @@ window.shwapno_manifest = {
           "seName": "baby-food"
         },
         {
-          "name": "Baby Food & Care",
-          "seName": "baby-food-&-care"
-        },
-        {
           "name": "Baby Oral Care",
           "seName": "baby-oral-care"
         },
         {
           "name": "Baby Wipes",
           "seName": "baby-wipes"
-        }
-      ]
-    },
-    {
-      "name": "Baby Oral Care",
-      "subCategories": [
-        {
-          "name": "Baby Oral Care",
-          "seName": "baby-oral-care"
-        }
-      ]
-    },
-    {
-      "name": "Baby Wipes",
-      "subCategories": [
-        {
-          "name": "Baby Wipes",
-          "seName": "baby-wipes"
-        }
-      ]
-    },
-    {
-      "name": "Baking Ingredients",
-      "subCategories": [
-        {
-          "name": "Baking Ingredients",
-          "seName": "baking-ingredients"
         }
       ]
     },
@@ -111,24 +61,6 @@ window.shwapno_manifest = {
         {
           "name": "Colours & Flavors",
           "seName": "colours-&-flavors"
-        }
-      ]
-    },
-    {
-      "name": "Bath & Body",
-      "subCategories": [
-        {
-          "name": "Bath & Body",
-          "seName": "bath-&-body"
-        }
-      ]
-    },
-    {
-      "name": "Batteries",
-      "subCategories": [
-        {
-          "name": "Batteries",
-          "seName": "batteries"
         }
       ]
     },
@@ -194,15 +126,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Beef",
-      "subCategories": [
-        {
-          "name": "Beef",
-          "seName": "beef"
-        }
-      ]
-    },
-    {
       "name": "Beverages",
       "subCategories": [
         {
@@ -214,10 +137,6 @@ window.shwapno_manifest = {
     {
       "name": "Biscuits",
       "subCategories": [
-        {
-          "name": "Biscuits",
-          "seName": "biscuits"
-        },
         {
           "name": "Biscuits Others",
           "seName": "biscuits-others"
@@ -269,10 +188,6 @@ window.shwapno_manifest = {
           "seName": "breads"
         },
         {
-          "name": "Breakfast",
-          "seName": "breakfast"
-        },
-        {
           "name": "Cereals",
           "seName": "cereals"
         },
@@ -287,42 +202,6 @@ window.shwapno_manifest = {
         {
           "name": "Jam & Jelly",
           "seName": "jam-&-jelly"
-        }
-      ]
-    },
-    {
-      "name": "Butter",
-      "subCategories": [
-        {
-          "name": "Butter",
-          "seName": "butter"
-        }
-      ]
-    },
-    {
-      "name": "Cakes",
-      "subCategories": [
-        {
-          "name": "Cakes",
-          "seName": "cakes"
-        }
-      ]
-    },
-    {
-      "name": "Candy & Chocolate",
-      "subCategories": [
-        {
-          "name": "Candy & Chocolate",
-          "seName": "candy-&-chocolate"
-        }
-      ]
-    },
-    {
-      "name": "Canned Fish",
-      "subCategories": [
-        {
-          "name": "Canned Fish",
-          "seName": "canned-fish"
         }
       ]
     },
@@ -342,63 +221,18 @@ window.shwapno_manifest = {
           "seName": "canned-fruits"
         },
         {
-          "name": "Canned Vegetables",
-          "seName": "canned-vegetables"
-        }
-      ]
-    },
-    {
-      "name": "Canned Meat",
-      "subCategories": [
-        {
           "name": "Canned Meat",
           "seName": "canned-meat"
-        }
-      ]
-    },
-    {
-      "name": "Canned Vegetables",
-      "subCategories": [
+        },
         {
           "name": "Canned Vegetables",
           "seName": "canned-vegetables"
-        }
-      ]
-    },
-    {
-      "name": "Cereals",
-      "subCategories": [
-        {
-          "name": "Cereals",
-          "seName": "cereals"
-        }
-      ]
-    },
-    {
-      "name": "Cheese",
-      "subCategories": [
-        {
-          "name": "Cheese",
-          "seName": "cheese"
-        }
-      ]
-    },
-    {
-      "name": "Chips & Pretzels",
-      "subCategories": [
-        {
-          "name": "Chips & Pretzels",
-          "seName": "chips-&-pretzels"
         }
       ]
     },
     {
       "name": "Coffee",
       "subCategories": [
-        {
-          "name": "Coffee",
-          "seName": "coffee"
-        },
         {
           "name": "Coffee Others",
           "seName": "coffee-others"
@@ -410,74 +244,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Colours",
-      "subCategories": [
-        {
-          "name": "Colours",
-          "seName": "colours"
-        }
-      ]
-    },
-    {
-      "name": "Colours & Flavors",
-      "subCategories": [
-        {
-          "name": "Colours & Flavors",
-          "seName": "colours-&-flavors"
-        }
-      ]
-    },
-    {
       "name": "Cooking",
       "subCategories": [
         {
           "name": "Cooking",
           "seName": "cooking"
-        }
-      ]
-    },
-    {
-      "name": "Cooking Sauce",
-      "subCategories": [
-        {
-          "name": "Cooking Sauce",
-          "seName": "cooking-sauce"
-        }
-      ]
-    },
-    {
-      "name": "Cosmetics",
-      "subCategories": [
-        {
-          "name": "Cosmetics",
-          "seName": "cosmetics"
-        }
-      ]
-    },
-    {
-      "name": "Cream & Lotion",
-      "subCategories": [
-        {
-          "name": "Cream & Lotion",
-          "seName": "cream-&-lotion"
-        }
-      ]
-    },
-    {
-      "name": "Cream Sandwich Biscuits",
-      "subCategories": [
-        {
-          "name": "Cream Sandwich Biscuits",
-          "seName": "cream-sandwich-biscuits"
-        }
-      ]
-    },
-    {
-      "name": "Daal or Lentil",
-      "subCategories": [
-        {
-          "name": "Daal or Lentil",
-          "seName": "daal-or-lentil"
         }
       ]
     },
@@ -495,10 +266,6 @@ window.shwapno_manifest = {
         {
           "name": "Condensed Milk & Cream",
           "seName": "condensed-milk-&-cream"
-        },
-        {
-          "name": "Dairy",
-          "seName": "dairy"
         },
         {
           "name": "Ghee",
@@ -532,38 +299,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Deodorant",
-      "subCategories": [
-        {
-          "name": "Deodorant",
-          "seName": "deodorant"
-        }
-      ]
-    },
-    {
-      "name": "Diabetic Sugar",
-      "subCategories": [
-        {
-          "name": "Diabetic Sugar",
-          "seName": "diabetic-sugar"
-        }
-      ]
-    },
-    {
       "name": "Diapers",
       "subCategories": [
         {
           "name": "Baby Diapers",
           "seName": "baby-diapers"
-        }
-      ]
-    },
-    {
-      "name": "Dipping Sauce",
-      "subCategories": [
-        {
-          "name": "Dipping Sauce",
-          "seName": "dipping-sauce"
         }
       ]
     },
@@ -602,38 +342,19 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Dry Vegetables",
+      "name": "Electrical & Power Solutions",
       "subCategories": [
         {
-          "name": "Dry Vegetables",
-          "seName": "dry-vegetables"
-        }
-      ]
-    },
-    {
-      "name": "Eggs",
-      "subCategories": [
+          "name": "Bulbs & Lighting",
+          "seName": "bulbs-&-lighting"
+        },
         {
-          "name": "Eggs",
-          "seName": "eggs"
-        }
-      ]
-    },
-    {
-      "name": "Energy & Malted Drinks",
-      "subCategories": [
+          "name": "Multiplugs & Extension Cords",
+          "seName": "multiplugs-&-extension-cords"
+        },
         {
-          "name": "Energy & Malted Drinks",
-          "seName": "energy-&-malted-drinks"
-        }
-      ]
-    },
-    {
-      "name": "Energy Biscuit",
-      "subCategories": [
-        {
-          "name": "Energy Biscuit",
-          "seName": "energy-biscuit"
+          "name": "Portable Power Stations",
+          "seName": "portable-power-stations"
         }
       ]
     },
@@ -641,17 +362,8 @@ window.shwapno_manifest = {
       "name": "Fashion & Lifestyle",
       "subCategories": [
         {
-          "name": "Fashion & Lifestyle",
-          "seName": "fashion-&-lifestyle"
-        }
-      ]
-    },
-    {
-      "name": "Feminine Care",
-      "subCategories": [
-        {
-          "name": "Feminine Care",
-          "seName": "feminine-care"
+          "name": "Lungi",
+          "seName": "lungi"
         }
       ]
     },
@@ -673,24 +385,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Floor Glass Cleaner",
-      "subCategories": [
-        {
-          "name": "Floor Glass Cleaner",
-          "seName": "floor-glass-cleaner"
-        }
-      ]
-    },
-    {
-      "name": "Flours",
-      "subCategories": [
-        {
-          "name": "Flours",
-          "seName": "flours"
-        }
-      ]
-    },
-    {
       "name": "Food",
       "subCategories": [
         {
@@ -708,42 +402,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "French Fries",
-      "subCategories": [
-        {
-          "name": "French Fries",
-          "seName": "french-fries"
-        }
-      ]
-    },
-    {
-      "name": "Fresh Fruits",
-      "subCategories": [
-        {
-          "name": "Fresh Fruits",
-          "seName": "fresh-fruits"
-        }
-      ]
-    },
-    {
-      "name": "Fresh Vegetables",
-      "subCategories": [
-        {
-          "name": "Fresh Vegetables",
-          "seName": "fresh-vegetables"
-        }
-      ]
-    },
-    {
       "name": "Frozen",
       "subCategories": [
         {
           "name": "French Fries",
           "seName": "french-fries"
-        },
-        {
-          "name": "Frozen",
-          "seName": "frozen"
         },
         {
           "name": "Frozen Snacks Others",
@@ -772,15 +435,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Frozen Snacks Others",
-      "subCategories": [
-        {
-          "name": "Frozen Snacks Others",
-          "seName": "frozen-snacks-others"
-        }
-      ]
-    },
-    {
       "name": "Fruits & Vegetables",
       "subCategories": [
         {
@@ -802,15 +456,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Full Cream Milk",
-      "subCategories": [
-        {
-          "name": "Full Cream Milk",
-          "seName": "full-cream-milk"
-        }
-      ]
-    },
-    {
       "name": "Gadget",
       "subCategories": [
         {
@@ -820,44 +465,12 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Ghee",
-      "subCategories": [
-        {
-          "name": "Ghee",
-          "seName": "ghee"
-        }
-      ]
-    },
-    {
-      "name": "Green Tea",
-      "subCategories": [
-        {
-          "name": "Green Tea",
-          "seName": "green-tea"
-        }
-      ]
-    },
-    {
-      "name": "Hair Care",
-      "subCategories": [
-        {
-          "name": "Hair Care",
-          "seName": "hair-care"
-        }
-      ]
-    },
-    {
-      "name": "Handwash & Handrub",
-      "subCategories": [
-        {
-          "name": "Handwash & Handrub",
-          "seName": "handwash-&-handrub"
-        }
-      ]
-    },
-    {
       "name": "Health Care",
       "subCategories": [
+        {
+          "name": "Diabetic Sugar",
+          "seName": "diabetic-sugar"
+        },
         {
           "name": "First Aid & Antiseptics",
           "seName": "first-aid-&-antiseptics"
@@ -895,6 +508,10 @@ window.shwapno_manifest = {
         {
           "name": "Bed Room Essentials",
           "seName": "bed-room-essentials"
+        },
+        {
+          "name": "Blanket & Comforter",
+          "seName": "blanket-&-comforter"
         },
         {
           "name": "Pillow & Cushion",
@@ -953,33 +570,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Ice Cream",
-      "subCategories": [
-        {
-          "name": "Ice Cream",
-          "seName": "ice-cream"
-        }
-      ]
-    },
-    {
-      "name": "Juice",
-      "subCategories": [
-        {
-          "name": "Juice",
-          "seName": "juice"
-        }
-      ]
-    },
-    {
-      "name": "Kitchen Accessories",
-      "subCategories": [
-        {
-          "name": "Kitchen Accessories",
-          "seName": "kitchen-accessories"
-        }
-      ]
-    },
-    {
       "name": "Kitchen Appliances",
       "subCategories": [
         {
@@ -1010,30 +600,8 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Laundry",
-      "subCategories": [
-        {
-          "name": "Laundry",
-          "seName": "laundry"
-        }
-      ]
-    },
-    {
-      "name": "Lights & Electrical",
-      "subCategories": [
-        {
-          "name": "Lights & Electrical",
-          "seName": "lights-&-electrical"
-        }
-      ]
-    },
-    {
       "name": "Liquid & UHT Milk",
       "subCategories": [
-        {
-          "name": "Liquid & UHT Milk",
-          "seName": "liquid-&-uht-milk"
-        },
         {
           "name": "Low Fat Milk",
           "seName": "low-fat-milk"
@@ -1041,33 +609,6 @@ window.shwapno_manifest = {
         {
           "name": "Milk Others",
           "seName": "milk-others"
-        }
-      ]
-    },
-    {
-      "name": "Local Snacks",
-      "subCategories": [
-        {
-          "name": "Local Snacks",
-          "seName": "local-snacks"
-        }
-      ]
-    },
-    {
-      "name": "Loose Rice",
-      "subCategories": [
-        {
-          "name": "Loose Rice",
-          "seName": "loose-rice"
-        }
-      ]
-    },
-    {
-      "name": "Macaroni",
-      "subCategories": [
-        {
-          "name": "Macaroni",
-          "seName": "macaroni"
         }
       ]
     },
@@ -1093,65 +634,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Meat & Fish Combo",
-      "subCategories": [
-        {
-          "name": "Meat & Fish Combo",
-          "seName": "meat-&-fish-combo"
-        }
-      ]
-    },
-    {
       "name": "Meat Variety",
       "subCategories": [
         {
           "name": "Meat Variety",
           "seName": "meat-variety"
-        }
-      ]
-    },
-    {
-      "name": "Milk Biscuits",
-      "subCategories": [
-        {
-          "name": "Milk Biscuits",
-          "seName": "milk-biscuits"
-        }
-      ]
-    },
-    {
-      "name": "Mixed Spice",
-      "subCategories": [
-        {
-          "name": "Mixed Spice",
-          "seName": "mixed-spice"
-        }
-      ]
-    },
-    {
-      "name": "Mutton",
-      "subCategories": [
-        {
-          "name": "Mutton",
-          "seName": "mutton"
-        }
-      ]
-    },
-    {
-      "name": "Noodles",
-      "subCategories": [
-        {
-          "name": "Noodles",
-          "seName": "noodles"
-        }
-      ]
-    },
-    {
-      "name": "Nuggets",
-      "subCategories": [
-        {
-          "name": "Nuggets",
-          "seName": "nuggets"
         }
       ]
     },
@@ -1174,10 +661,6 @@ window.shwapno_manifest = {
         {
           "name": "Mustard Oil",
           "seName": "mustard-oil"
-        },
-        {
-          "name": "Oil",
-          "seName": "oil"
         },
         {
           "name": "Olive Oil",
@@ -1207,56 +690,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Packed Rice",
-      "subCategories": [
-        {
-          "name": "Packed Rice",
-          "seName": "packed-rice"
-        }
-      ]
-    },
-    {
-      "name": "Paratha",
-      "subCategories": [
-        {
-          "name": "Paratha",
-          "seName": "paratha"
-        }
-      ]
-    },
-    {
-      "name": "Pasta",
-      "subCategories": [
-        {
-          "name": "Pasta",
-          "seName": "pasta"
-        }
-      ]
-    },
-    {
       "name": "Personal Care",
       "subCategories": [
         {
           "name": "Personal Care",
           "seName": "personal-care"
-        }
-      ]
-    },
-    {
-      "name": "Personal Grooming",
-      "subCategories": [
-        {
-          "name": "Personal Grooming",
-          "seName": "personal-grooming"
-        }
-      ]
-    },
-    {
-      "name": "Pest Control",
-      "subCategories": [
-        {
-          "name": "Pest Control",
-          "seName": "pest-control"
         }
       ]
     },
@@ -1270,20 +708,15 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Pickle & Condiments",
+      "name": "Pet Essentials",
       "subCategories": [
         {
-          "name": "Pickle & Condiments",
-          "seName": "pickle-&-condiments"
-        }
-      ]
-    },
-    {
-      "name": "Popcorn & Nuts",
-      "subCategories": [
+          "name": "Cat Litter",
+          "seName": "cat-litter"
+        },
         {
-          "name": "Popcorn & Nuts",
-          "seName": "popcorn-&-nuts"
+          "name": "Pet Accessories",
+          "seName": "pet-accessories"
         }
       ]
     },
@@ -1309,15 +742,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Regular Spice",
-      "subCategories": [
-        {
-          "name": "Regular Spice",
-          "seName": "regular-spice"
-        }
-      ]
-    },
-    {
       "name": "Rice",
       "subCategories": [
         {
@@ -1327,19 +751,6 @@ window.shwapno_manifest = {
         {
           "name": "Packed Rice",
           "seName": "packed-rice"
-        },
-        {
-          "name": "Rice",
-          "seName": "rice"
-        }
-      ]
-    },
-    {
-      "name": "Salt",
-      "subCategories": [
-        {
-          "name": "Salt",
-          "seName": "salt"
         }
       ]
     },
@@ -1357,15 +768,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Salted",
-      "subCategories": [
-        {
-          "name": "Salted",
-          "seName": "salted"
-        }
-      ]
-    },
-    {
       "name": "Sauces & Pickles",
       "subCategories": [
         {
@@ -1379,46 +781,6 @@ window.shwapno_manifest = {
         {
           "name": "Pickle & Condiments",
           "seName": "pickle-&-condiments"
-        },
-        {
-          "name": "Sauces & Pickles",
-          "seName": "sauces-&-pickles"
-        }
-      ]
-    },
-    {
-      "name": "Sausage",
-      "subCategories": [
-        {
-          "name": "Sausage",
-          "seName": "sausage"
-        }
-      ]
-    },
-    {
-      "name": "Shampoo",
-      "subCategories": [
-        {
-          "name": "Shampoo",
-          "seName": "shampoo"
-        }
-      ]
-    },
-    {
-      "name": "Shemai & Suji",
-      "subCategories": [
-        {
-          "name": "Shemai & Suji",
-          "seName": "shemai-&-suji"
-        }
-      ]
-    },
-    {
-      "name": "Singara",
-      "subCategories": [
-        {
-          "name": "Singara",
-          "seName": "singara"
         }
       ]
     },
@@ -1485,24 +847,6 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "Soft Drinks",
-      "subCategories": [
-        {
-          "name": "Soft Drinks",
-          "seName": "soft-drinks"
-        }
-      ]
-    },
-    {
-      "name": "Soup",
-      "subCategories": [
-        {
-          "name": "Soup",
-          "seName": "soup"
-        }
-      ]
-    },
-    {
       "name": "Spices",
       "subCategories": [
         {
@@ -1512,10 +856,6 @@ window.shwapno_manifest = {
         {
           "name": "Regular Spice",
           "seName": "regular-spice"
-        },
-        {
-          "name": "Spices",
-          "seName": "spices"
         },
         {
           "name": "Wholespice",
@@ -1529,15 +869,6 @@ window.shwapno_manifest = {
         {
           "name": "Batteries",
           "seName": "batteries"
-        }
-      ]
-    },
-    {
-      "name": "Syrups & Powder Drinks",
-      "subCategories": [
-        {
-          "name": "Syrups & Powder Drinks",
-          "seName": "syrups-&-powder-drinks"
         }
       ]
     },
@@ -1557,30 +888,8 @@ window.shwapno_manifest = {
           "seName": "green-tea"
         },
         {
-          "name": "Tea",
-          "seName": "tea"
-        },
-        {
           "name": "Tea Others",
           "seName": "tea-others"
-        }
-      ]
-    },
-    {
-      "name": "Toast Biscuit",
-      "subCategories": [
-        {
-          "name": "Toast Biscuit",
-          "seName": "toast-biscuit"
-        }
-      ]
-    },
-    {
-      "name": "Toilet Cleaners",
-      "subCategories": [
-        {
-          "name": "Toilet Cleaners",
-          "seName": "toilet-cleaners"
         }
       ]
     },
@@ -1588,30 +897,8 @@ window.shwapno_manifest = {
       "name": "Toys & Sports",
       "subCategories": [
         {
-          "name": "Toys & Sports",
-          "seName": "toys-&-sports"
-        },
-        {
           "name": "Toys Items",
           "seName": "toys-items"
-        }
-      ]
-    },
-    {
-      "name": "Toys Items",
-      "subCategories": [
-        {
-          "name": "Toys Items",
-          "seName": "toys-items"
-        }
-      ]
-    },
-    {
-      "name": "Whole Spice",
-      "subCategories": [
-        {
-          "name": "Whole Spice",
-          "seName": "whole-spice"
         }
       ]
     },
@@ -1638,29 +925,11 @@ window.shwapno_manifest = {
       ]
     },
     {
-      "name": "📌 A Place For Your Grocery Needs",
-      "subCategories": [
-        {
-          "name": "📌 A Place For Your Grocery Needs",
-          "seName": "📌-a-place-for-your-grocery-needs"
-        }
-      ]
-    },
-    {
       "name": "📌 Deals On Toys Household Items",
       "subCategories": [
         {
           "name": "📌 Deals On Toys Household Items",
           "seName": "📌-deals-on-toys-household-items"
-        }
-      ]
-    },
-    {
-      "name": "📌 Deals On Unilever",
-      "subCategories": [
-        {
-          "name": "📌 Deals On Unilever",
-          "seName": "📌-deals-on-unilever"
         }
       ]
     },
@@ -1681,18 +950,9 @@ window.shwapno_manifest = {
           "seName": "📌-hot-deals"
         }
       ]
-    },
-    {
-      "name": "📌 Weekend Fresh Deal",
-      "subCategories": [
-        {
-          "name": "📌 Weekend Fresh Deal",
-          "seName": "📌-weekend-fresh-deal"
-        }
-      ]
     }
   ],
-  "total_categories": 133,
-  "total_products": 5633,
-  "captured_at": "2026-12-25T14:46:36.742485"
+  "total_categories": 54,
+  "total_products": 5533,
+  "captured_at": "2026-12-25T23:06:52.998877"
 };

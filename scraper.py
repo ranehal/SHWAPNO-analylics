@@ -1,3 +1,4 @@
+import uuid
 import json, re, os, time, urllib.request, urllib.error, gzip, ssl
 
 import random
@@ -18,16 +19,19 @@ OUT_DIR = os.path.join(os.path.dirname(__file__), 'frontend')
 ROOT_DIR = os.path.dirname(__file__)
 
 API = 'https://store-api.shwapno.com/en/api'
+# Since 2026-09-16 the API answers 403 to anything that does not send the app's own User-Agent.
+# If it breaks again: compare with what the app on the phone sends (GroceryGOD AGENTS.md, "Shwapno app API").
+APP_UA = 'shwapno.flutter.android'
 HEADERS = {
-    "User-Agent": random.choice(USER_AGENTS),
+    "User-Agent": APP_UA,
     "Accept": "application/json",
     "client-type": "App",
-    "customer": "fbbbb451-a780-4101-88e0-aad799e60f83",
+    "customer": str(uuid.uuid4()),
     "app-secret": "Ak2T/rk/AcGPU6V7yoYGB6YQDUSg2xrYO+3u7UMY2SI=",
     "accept-encoding": "gzip",
     "device-type": "Mobile",
     "content-type": "application/json",
-    "appdevicetoken": "5bf1686f-6b02-45f8-95ef-3c4ed88a0dfa",
+    "appdevicetoken": str(uuid.uuid4()),
 }
 
 SSL_CTX = ssl.create_default_context()
@@ -36,12 +40,13 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 
 MAX_WORKERS = 8
 MAX_PAGES_PER_CAT = 50
+MIN_API_PRODUCTS = 1000   # fewer means the API is blocked or down
 seen_ids = set()
 seen_lock = Lock()
 all_products = []
 products_lock = Lock()
 
-def req(path):
+def req(path, attempt=1):
     h = dict(HEADERS)
     url = API + path
     r = urllib.request.Request(url, headers=h, method='GET')
@@ -51,10 +56,15 @@ def req(path):
             if raw[:2] == b'\x1f\x8b':
                 raw = gzip.decompress(raw)
             return json.loads(raw.decode('utf-8'))
-    except urllib.error.HTTPError:
-        return None
-    except Exception:
-        return None
+    except urllib.error.HTTPError as e:
+        why = f'HTTP {e.code}'
+    except Exception as e:
+        why = f'{type(e).__name__}: {e}'
+    if attempt < 3 and why != 'HTTP 404':
+        time.sleep(attempt * 2)
+        return req(path, attempt + 1)
+    print(f'[WARN] {path}: {why}')
+    return None
 
 def parse_unit(name, unit, uom_type, uom_options, price_value):
     t = name.lower()
@@ -210,6 +220,21 @@ def build_category_list():
         pname = leaf.get('parent', '')
         if cid and cname:
             cats.append((cid, cname, pname))
+
+    # Categories the app added since category_ids.json was made
+    known = {r.get('leaf', {}).get('url', '').lower() for r in data.get('results', [])}
+
+    def leaves(items, parent=''):
+        for i in items:
+            if i.get('childMenuItems'):
+                yield from leaves(i['childMenuItems'], i['title'])
+            elif i['url'].lower() not in known:
+                yield i['url'], i['title'], parent
+    for slug, title, parent in leaves((req('/common/megamenutree') or {}).get('data') or []):
+        cid = ((req('/' + slug) or {}).get('data') or {}).get('id')
+        print(f'  new category {parent} > {title}: {cid or "no id, skipped"}')
+        if cid:
+            cats.append((cid, title, parent))
     return cats
 
 def generate_manifest(products):
@@ -241,10 +266,9 @@ def generate_manifest(products):
         'app_id': 'com.shwapno',
         'api_base': 'https://store-api.shwapno.com/en/api',
         'headers': {
-            'User-Agent': random.choice(USER_AGENTS),
+            'User-Agent': APP_UA,
             'Accept': 'application/json',
             'client-type': 'App',
-            'customer': 'fbbbb451-a780-4101-88e0-aad799e60f83',
             'app-secret': 'Ak2T/rk/AcGPU6V7yoYGB6YQDUSg2xrYO+3u7UMY2SI='
         },
         'pagination': {'PageNumber': '{n}', 'PageSize': 50},
@@ -259,6 +283,7 @@ def merge_historical_data(new_products):
     today = datetime.now().strftime('%Y-%m-%d')
     json_path = os.path.join(OUT_DIR, 'shwapno_products.json')
 
+    id_by_url = {p['url']: p['id'] for p in new_products if p.get('url')}
     existing_products = {}
     if os.path.exists(json_path):
         try:
@@ -266,6 +291,15 @@ def merge_historical_data(new_products):
                 old_list = json.load(f)
                 for item in old_list:
                     if isinstance(item, dict) and 'id' in item:
+                        # Website prices carry ids like sh_<app id> or sh_<name>: the same products under another id
+                        if item['id'].startswith('sh_'):
+                            item['id'] = id_by_url.get(item.get('url')) or re.sub(r'^sh_(?=[0-9a-f]{24}$)', '', item['id'])
+                        twin = existing_products.get(item['id'])
+                        if twin:
+                            hist = {**(twin.get('price_history') or {}), **(item.get('price_history') or {})}
+                            item = max(twin, item, key=lambda i: i.get('last_seen') or '')
+                            item['price_history'] = dict(sorted(hist.items()))
+                            item['first_seen'] = min(hist, default=item.get('first_seen'))
                         existing_products[item['id']] = item
         except Exception as e:
             print(f'Warning: could not read existing dataset for historical merge: {e}')
@@ -334,23 +368,27 @@ def merge_historical_data(new_products):
 def load_snapshot(path):
     """Products already scraped elsewhere, as {name, category, unit, unit_type, price, normalized_price, image, url}.
 
-    store-api.shwapno.com has answered 403 since 2026-09-16, so the orchestrator passes in the prices
-    its working website scrape collected. Known products keep their id, so their history continues.
+    Fallback for when the app API is blocked (2026-09-16 to 2026-12-25): the orchestrator passes in the
+    prices its website scrape collected. Known products keep their id, so their history continues.
     """
     def key(name):
         return re.sub(r'[^a-z0-9]', '', name.lower())
-    known = {}
+    def slug(url):
+        return re.sub(r'^https?://www\.shwapno\.com/|\?.*$', '', url or '')
+    known, by_url = {}, {}
     try:
         with open(os.path.join(OUT_DIR, 'shwapno_products.json'), encoding='utf-8') as f:
-            known = {key(i['name']): i for i in json.load(f)}
+            items = json.load(f)
+        known = {key(i['name']): i for i in items}
+        by_url = {i['url']: i for i in items if i.get('url')}
     except Exception as e:
         print(f'[WARN] no existing dataset to match against: {e}')
     with open(path, encoding='utf-8') as f:
         rows = json.load(f)
     out, used = [], set()
     for r in rows:
-        old = known.get(key(r['name']), {})
-        pid = old.get('id') or r['id']
+        old = by_url.get(slug(r['url'])) or known.get(key(r['name']), {})
+        pid = old.get('id') or re.sub(r'^sh_', '', r['id'])
         if pid in used:
             continue
         used.add(pid)
@@ -361,7 +399,7 @@ def load_snapshot(path):
             'unit': r['unit'], 'unit_type': r['unit_type'],
             'current_price': r['price'], 'normalized_price': r['normalized_price'], 'display_price': r['price'],
             'old_price': None, 'discount_text': '', 'image': r['image'],
-            'url': re.sub(r'^https?://www\.shwapno\.com/|\?.*$', '', r['url'] or '') or old.get('url', ''),
+            'url': slug(r['url']) or old.get('url', ''),
             'rating': old.get('rating', 0), 'total_reviews': old.get('total_reviews', 0),
             'is_best_seller': old.get('is_best_seller', False), 'is_new': not old,
             'uom_type': old.get('uom_type'), 'stock': 'InStock',
@@ -392,10 +430,10 @@ def scrape_api():
 def main():
     start = time.time()
     snapshot = os.environ.get('SHWAPNO_SNAPSHOT')
-    if snapshot and os.path.exists(snapshot):
-        all_products.extend(load_snapshot(snapshot))
-    else:
-        scrape_api()
+    scrape_api()
+    if len(all_products) < MIN_API_PRODUCTS and snapshot and os.path.exists(snapshot):
+        print(f'[WARN] the app API gave only {len(all_products)} products; using the website prices instead')
+        all_products[:] = load_snapshot(snapshot)
     if not all_products:
         # Leave every file alone: a rewritten manifest used to look like a successful run
         raise SystemExit('[FAIL] 0 products scraped (store-api.shwapno.com blocked?). Dataset unchanged.')
