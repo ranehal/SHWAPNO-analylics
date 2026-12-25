@@ -212,6 +212,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
+/** All-time low: at the lowest recorded price AND the price was once at least 3% and 1 taka higher.
+    A price that never changed always equals its own minimum; that is not a low. */
+function isRealLow(p) {
+    return p.stock !== 'OutOfStock' && p.normalized_price > 0 && p.hist_count >= 2 && p.maxPrice >= p.minPrice * 1.03
+        && p.maxPrice - p.minPrice >= 1 && p.normalized_price <= p.minPrice * 1.005;
+}
+
 async function loadAllFromJson() {
     let rawData = [];
     if (window.shwapno_data && Array.isArray(window.shwapno_data)) {
@@ -247,23 +254,11 @@ async function loadAllFromJson() {
             history = Object.entries(item.price_history).map(([d, p]) => ({
                 date: d,
                 price: parseFloat(p),
-                normalized_price: parseFloat(p)
+                normalized_price: parseFloat(p) * (currPrice > 0 ? normPrice / currPrice : 1) // same unit as the current price
             }));
         }
 
-        if (oldPrice && oldPrice > currPrice && history.length <= 1) {
-            let prevDate = item.first_seen || '2026-07-30';
-            let currDate = item.last_seen || today;
-            if (prevDate === currDate) {
-                let d = new Date(currDate);
-                d.setDate(d.getDate() - 1);
-                prevDate = d.toISOString().slice(0, 10);
-            }
-            history = [
-                { date: prevDate, price: oldPrice, normalized_price: oldPrice },
-                { date: currDate, price: currPrice, normalized_price: normPrice }
-            ];
-        }
+        // The shop's crossed-out price is a claim, not a recorded price: never turn it into history
 
         if (history.length === 0) {
             let date = item.last_seen || item.first_seen || today;
@@ -863,7 +858,7 @@ function renderProducts() {
         if (activeIntelFilter === 'good') return p.normalized_price < (p.avgPrice * goodBuyThreshold);
         if (activeIntelFilter === 'customdrop') return p.avgPrice > 0 && p.normalized_price <= (p.avgPrice * (1 - customDropThreshold / 100));
         if (activeIntelFilter === 'wait') return p.normalized_price > (p.avgPrice * 1.05);
-        if (activeIntelFilter === 'low') return p.hist_count >= 1 && p.normalized_price <= (p.minPrice + 0.01);
+        if (activeIntelFilter === 'low') return isRealLow(p);
         if (activeIntelFilter === 'new') return p.isNew;
         if (activeIntelFilter === 'pricechange') {
             if (p._pcDiff === undefined) return false;
@@ -1614,7 +1609,7 @@ async function openDetailedChart(product) {
         document.getElementById('chart-product-unit').innerText = unitDisplay;
     }
     
-    const isAllTimeLow = product.normalized_price <= (product.minPrice + 0.01);
+    const isAllTimeLow = isRealLow(product);
     const minDisplay = isAllTimeLow 
         ? '<span style="color:var(--gold); font-weight:900;">ALL TIME LOW: ' + fmt(product.minPrice) + '</span>'
         : '<span style="color:var(--text-secondary)">High: ' + fmt(product.maxPrice) + '</span>';
@@ -2015,7 +2010,7 @@ function buildAnalyticsModel(products) {
     const goodDeals = validHistorical.filter(p => p.normalized_price > p.avgPrice * greatDealThreshold && p.normalized_price <= p.avgPrice * goodBuyThreshold);
     const fair = validHistorical.filter(p => p.normalized_price > p.avgPrice * goodBuyThreshold && p.normalized_price <= p.avgPrice * 1.05);
     const wait = validHistorical.filter(p => p.normalized_price > p.avgPrice * 1.05);
-    const allTimeLows = validHistorical.filter(p => p.hist_count > 1 && p.normalized_price <= p.minPrice + .01);
+    const allTimeLows = validHistorical.filter(isRealLow);
     const new7 = products.filter(p => Number(p.ageDays) <= 7);
     const new30 = products.filter(p => Number(p.ageDays) <= 30);
     const fresh = products.filter(p => p.hasPriceToday);
@@ -3302,7 +3297,7 @@ function evaluatePriceAlerts(manual = false) {
         let hit = false;
         if (alert.type === 'target') hit = Number(product.normalized_price) <= Number(alert.threshold);
         else if (alert.type === 'drop') hit = Number(product.normalized_price) <= Number(alert.basePrice) * (1 - Number(alert.threshold) / 100);
-        else if (alert.type === 'low') hit = Number(product.normalized_price) <= Number(product.minPrice) + .01;
+        else if (alert.type === 'low') hit = isRealLow(product);
         if (hit && !alert.fired) {
             alert.fired = true;
             alert.lastTriggeredAt = new Date().toISOString();
@@ -3433,7 +3428,7 @@ evaluatePriceAlerts = function(manual = false) {
     let triggered=0;
     priceAlerts.forEach(alert=>{
         if(alert.enabled===false)return; const product=allProducts.find(item=>String(item.id)===String(alert.productId)); if(!product)return;
-        let hit=false; if(alert.type==='target')hit=Number(product.normalized_price)<=Number(alert.threshold); else if(alert.type==='drop')hit=Number(product.normalized_price)<=Number(alert.basePrice)*(1-Number(alert.threshold)/100); else if(alert.type==='low')hit=Number(product.normalized_price)<=Number(product.minPrice)+.01;
+        let hit=false; if(alert.type==='target')hit=Number(product.normalized_price)<=Number(alert.threshold); else if(alert.type==='drop')hit=Number(product.normalized_price)<=Number(alert.basePrice)*(1-Number(alert.threshold)/100); else if(alert.type==='low')hit=isRealLow(product);
         if(hit&&!alert.fired){alert.fired=true;alert.lastTriggeredAt=new Date().toISOString();triggered+=1;sendPriceAlertNotification(alert,product)}else if(!hit&&alert.fired){alert.fired=false}
     });
     persistPriceAlerts();renderPriceAlerts();if(manual)showUXToast(triggered?`${triggered} new monitor${triggered===1?'':'s'} triggered.`:'All premium monitors checked. No new triggers.',triggered?'info':'warn');
