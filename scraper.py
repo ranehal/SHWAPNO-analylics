@@ -331,8 +331,45 @@ def merge_historical_data(new_products):
 
     return merged
 
-def main():
-    start = time.time()
+def load_snapshot(path):
+    """Products already scraped elsewhere, as {name, category, unit, unit_type, price, normalized_price, image, url}.
+
+    store-api.shwapno.com has answered 403 since 2026-09-16, so the orchestrator passes in the prices
+    its working website scrape collected. Known products keep their id, so their history continues.
+    """
+    def key(name):
+        return re.sub(r'[^a-z0-9]', '', name.lower())
+    known = {}
+    try:
+        with open(os.path.join(OUT_DIR, 'shwapno_products.json'), encoding='utf-8') as f:
+            known = {key(i['name']): i for i in json.load(f)}
+    except Exception as e:
+        print(f'[WARN] no existing dataset to match against: {e}')
+    with open(path, encoding='utf-8') as f:
+        rows = json.load(f)
+    out, used = [], set()
+    for r in rows:
+        old = known.get(key(r['name']), {})
+        pid = old.get('id') or r['id']
+        if pid in used:
+            continue
+        used.add(pid)
+        out.append({
+            'id': pid, 'name': r['name'], 'store': 'shwapno',
+            'category': old.get('category') or r['category'],
+            'category_path': old.get('category_path') or r['category'],
+            'unit': r['unit'], 'unit_type': r['unit_type'],
+            'current_price': r['price'], 'normalized_price': r['normalized_price'], 'display_price': r['price'],
+            'old_price': None, 'discount_text': '', 'image': r['image'],
+            'url': re.sub(r'^https?://www\.shwapno\.com/|\?.*$', '', r['url'] or '') or old.get('url', ''),
+            'rating': old.get('rating', 0), 'total_reviews': old.get('total_reviews', 0),
+            'is_best_seller': old.get('is_best_seller', False), 'is_new': not old,
+            'uom_type': old.get('uom_type'), 'stock': 'InStock',
+        })
+    print(f'Snapshot: {len(out)} products, {sum(1 for p in out if not p["is_new"])} matched to existing ids')
+    return out
+
+def scrape_api():
     cat_list = build_category_list()
     print(f'Scraping {len(cat_list)} subcategories with {MAX_WORKERS} workers...')
 
@@ -351,6 +388,17 @@ def main():
                 print(f'  {pname} > {cname}: {len(result)} products')
             except Exception as e:
                 print(f'  {pname} > {cname}: ERROR - {e}')
+
+def main():
+    start = time.time()
+    snapshot = os.environ.get('SHWAPNO_SNAPSHOT')
+    if snapshot and os.path.exists(snapshot):
+        all_products.extend(load_snapshot(snapshot))
+    else:
+        scrape_api()
+    if not all_products:
+        # Leave every file alone: a rewritten manifest used to look like a successful run
+        raise SystemExit('[FAIL] 0 products scraped (store-api.shwapno.com blocked?). Dataset unchanged.')
 
     elapsed = time.time() - start
     print(f'\nScraped {len(all_products)} unique products in {elapsed:.1f}s')
