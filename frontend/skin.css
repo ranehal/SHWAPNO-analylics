@@ -1,0 +1,25 @@
+/* SHWAPNO: the checkout. White till roll, red counter, figures in receipt mono, a zig-zag tear at the foot of every slip. */
+:root,body.pitch-black,body.theme-amoled{--surface-0:#f2f2f0;--surface-1:#fff;--surface-2:#fff;--surface-3:#f7f1f0;--surface-4:#efe4e2;--line:#1a11111f;--line-strong:#1a11113d;--fill-subtle:#1a11110a;--fill-hover:#1a111114;--bg-primary:#f2f2f0;--bg-secondary:#fff;--bg-dark:#f2f2f0;--bg-card:#fff;--bg-card-hover:#fff;--border-color:#1a11111f;--border-highlight:#d40f2b;--accent-color:#d40f2b;--accent-pink:#d40f2b;--accent-ink:#b30b22;--accent-soft:#d40f2b17;--accent-line:#d40f2b59;--accent-secondary:#0a6b3d;--accent-warning:#7d5000;--gold:#7d5000;--danger:#b30b22;--info:#0b5c8a;--violet:#5b2bb0;--sky:#0b5c8a;--text-primary:#1a1111;--text-secondary:#4a3f3f;--text-muted:#665a5a;--glass-bg:#fff;--glass-border:#1a11111f;--shadow-sm:none;--shadow-md:0 10px 24px -16px #1a111180;--shadow-lg:0 24px 50px -22px #1a111199;--shadow-glow:none;--accent-fill:#d40f2b;--accent-fill-hover:#b30b22;--font-main:"Libre Franklin",system-ui,sans-serif;--r-sm:3px;--r-md:4px;--r-lg:4px;--r-xl:6px;background:#f2f2f0!important;color:#1a1111}
+.dashboard-header{background:#d40f2b!important;border:0;--text-primary:#fff}
+.brand-lockup h2{color:#fff;font-weight:900;font-size:1.5rem;letter-spacing:-.04em}.brand-mark{background:#fff;color:#d40f2b;box-shadow:none}
+.dashboard-header .search-input{background:#fff;color:#1a1111;border-color:#fff}.dashboard-header .filter-label{color:#fff}
+.dashboard-header .check-pill{color:#fff}.header-right .btn-icon,.immersive-header-btn{background:#fff!important;color:#1a1111!important;border-color:#fff!important}.header-right .btn-icon *{color:inherit!important}
+.sidebar{background:#fff;border-right:1px dashed #1a111166}
+.intelligence-bar,.stats-bar{background:#fff}.intel-btn{background:#fff;color:#1a1111;border-color:#1a11113d}.intel-btn.active{background:#1a1111!important;color:#fff!important}
+.stat-value,.price-main,.price-tag,.pack-info,.filtered-items-badge strong{font-family:"Martian Mono",monospace;letter-spacing:-.05em}
+/* a receipt slip: square top, torn foot */
+.p-item-sh{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none;padding-bottom:18px;color:#1a1111;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.store-badge{display:none}.product-name{color:#1a1111;font-style:normal!important;font-weight:600}
+.product-meta{border-top:1px dashed #1a111159;padding-top:8px}.price-main{color:#1a1111!important;font-weight:700}
+.price-tag{background:#d40f2b!important;color:#fff!important;border-radius:3px}
+.p-img-box{background:#fff;border-radius:0}.cat-tag{background:#f2f2f0;color:#4a3f3f}
+@media(hover:hover){.p-item-sh:hover{transform:translateY(-3px)}}
+.shop-loading-card{background:#fff!important;border:0;border-radius:0}.shop-loading-icon-wrapper{background:#d40f2b;box-shadow:none}.shop-loading-icon{color:#fff}
+god-kit{--ink:#fff;--ink2:#f7f5f4;--ink3:#f3e3e2;--paper:#1a1111;--paper2:#4a3f3f;--paper3:#665a5a;--rule:#d8cfce;--taka:#c00d26;--chili:#b30b22;--haldi:#7d5000}
+.dashboard-header .multi-filter-group,.dashboard-header .multi-filter-group *:not(input){color:#fff}.dashboard-header input[type=number]{color:#1a1111;background:#fff}.intelligence-bar input{background:#fff;color:#1a1111}
+@media(max-width:1100px){.main-content{min-width:0;max-width:100%}.dashboard-header,.header-right,.header-left{flex-wrap:wrap;min-width:0;max-width:100%}.header-right>*{min-width:0}}
+/* the price-history sheet: printed on the same till roll */
+#chart-modal .modal-content{background:#fff!important;border:0!important}#chart-modal .modal-header{background:#d40f2b!important}#chart-modal .modal-header h2,#chart-modal #chart-product-unit{color:#fff!important;text-shadow:none}#chart-modal .history-access-badge{background:#fff!important;color:#7d5000!important;border-color:#fff!important}#chart-modal #chart-store-tag{background:#fff!important;color:#b30b22!important}
+#chart-modal .stat-card{background:#fff!important;border:0!important;border-right:1px dashed #1a111159!important;border-radius:0}#chart-modal .stat-label{color:#4a3f3f!important}#chart-modal .stat-value,#chart-modal .stat-value *{color:#1a1111!important}#chart-modal .btn-variant-alerts{background:#0a6b3d!important;color:#fff!important}
+.shop-toggle-container,.shop-toggle-container *{color:#b30b22}.legend-item,.legend-item *{color:#4a3f3f!important}.dashboard-header .check-pill,.dashboard-header .check-pill *:not(input){color:#fff!important;opacity:1}
+@media(max-width:700px){#chart-modal .modal-header{flex-wrap:wrap;gap:8px;padding:14px!important}#chart-modal .modal-header h2{flex:1 1 100%;font-size:1.25rem!important}#chart-modal .modal-header>div{flex-wrap:wrap;gap:8px!important}#chart-modal .history-access-badge{white-space:nowrap}}
