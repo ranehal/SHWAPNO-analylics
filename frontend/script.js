@@ -848,6 +848,7 @@ function renderProducts() {
     grid.innerHTML = '';
     
     currentFilteredProducts = allProducts.filter(p => {
+        if (window.GodKit && GodKit.hidden(p.image)) return false;
         if (!activeShopFilters.has(p.store)) return false;
         if (activeCategories.size > 0 && !activeCategories.has(p.store + '_' + p.category)) return false;
         if (showFavoritesOnly && !p.isFavorite) return false;
@@ -1258,7 +1259,7 @@ function setupEventListeners() {
             document.body.style.overflow = '';
         }
         const chartModal = document.getElementById('chart-modal');
-        if (chartModal && !chartModal.classList.contains('hidden') && chartModal.style.display !== 'none') {
+        if (!window.GodKit && chartModal && !chartModal.classList.contains('hidden') && chartModal.style.display !== 'none') {
             if (e.key === 'ArrowRight') cycleProduct(1);
             if (e.key === 'ArrowLeft') cycleProduct(-1);
         }
@@ -1573,8 +1574,10 @@ function closeModal() {
     document.body.style.overflow = '';
 }
 
+document.addEventListener('godkit:pictures', () => { if (allProducts.length) renderProducts(); });
 async function openDetailedChart(product) {
     if (!product) return;
+    if (window.GodKit) return GodKit.open(product.id, currentFilteredProducts.map(p => p.id));
     currentDetailProductIndex = currentFilteredProducts.findIndex(p => p.id === product.id);
     const modal = document.getElementById('chart-modal');
     if (!modal) return;
